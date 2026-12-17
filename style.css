@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8f9">
+  <meta name="description" content="AquaAlert smart water monitoring overview. Demo readings are clearly labelled and do not come from connected hardware.">
+  <title>AquaAlert — Smart overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="overview">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="AquaAlert home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.8C13.4 8.1 7.3 14.3 7.3 20a8.7 8.7 0 0 0 17.4 0C24.7 14.3 18.6 8.1 16 3.8Z"/><path d="M12 21.2c.3 2 1.7 3.3 3.7 3.8"/></svg></span>
+      <span class="brand-name">AquaAlert<small>SMART WATER MONITOR</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link selected" href="index.html" aria-current="page">Overview</a>
+      <a class="nav-link" href="leakage.html">Leak monitor</a>
+      <a class="nav-link" href="alert-history.html">Alert history</a>
+    </nav>
+    <div class="device-chip" aria-label="ESP32 not connected">
+      <span class="offline-dot"></span>
+      <span><b>ESP32</b><small>Not connected</small></span>
+      <span class="chip-chevron" aria-hidden="true">⌄</span>
+    </div>
+  </header>
+
+  <main id="dashboard-overview">
+    <section class="welcome dashboard-welcome">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-mark"></span> SMART HOME OVERVIEW</p>
+        <h1>Good water days <span>start here.</span></h1>
+        <p class="intro">A clear view of your water system, usage, and demo alerts.</p>
+      </div>
+      <div class="time-card">
+        <span class="time-icon" aria-hidden="true">◷</span>
+        <span><small>LOCAL TIME</small><b id="clock">--:--:--</b></span>
+      </div>
+    </section>
+
+    <section class="status-card dashboard-hero safe" id="status-card" aria-live="polite">
+      <div class="hero-copy">
+        <div class="hero-kicker-row">
+          <span class="status-icon" id="status-icon" aria-hidden="true">✓</span>
+          <span class="status-kicker" id="status-kicker">WATER SYSTEM · DEMO</span>
+          <span class="hero-demo-pill"><i></i> SIMULATION</span>
+        </div>
+        <h2 id="status-text">SAFE</h2>
+        <p id="status-message">No leak detected in the current demo simulation.</p>
+        <div class="hero-actions">
+          <button class="test-button hero-test" id="test-button" type="button">◉ &nbsp; TEST LEAKAGE</button>
+          <a class="hero-link" href="leakage.html">Open leak monitor <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Simulated water sensor reading">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <span class="hero-spark spark-one"></span><span class="hero-spark spark-two"></span><span class="hero-spark spark-three"></span>
+        <div class="reading-float">
+          <div class="reading-top"><span class="reading-led"></span> SIMULATED SENSOR</div>
+          <div class="reading-number"><strong id="sensor-value">--</strong><small>ADC units</small></div>
+          <div class="reading-track"><i id="sensor-meter"></i><span class="threshold-marker" id="threshold-marker"></span></div>
+          <div class="reading-bottom"><span id="sensor-condition">Dry baseline</span><span>THRESHOLD <b id="threshold-label">650</b></span></div>
+        </div>
+        <div class="hero-drop" aria-hidden="true"><svg viewBox="0 0 86 106"><path d="M43 4C35 18 11 44 11 65a32 32 0 0 0 64 0C75 44 51 18 43 4Z"/><path d="M29 66c0 9 5 14 13 17"/></svg></div>
+      </div>
+      <span class="hero-orb" aria-hidden="true"></span>
+    </section>
+
+    <div class="demo-note overview-note">
+      <span class="note-icon" aria-hidden="true">i</span>
+      <div><b>Demo mode is on.</b> Sensor values and usage are simulated; an ESP32 is not connected.</div>
+      <span class="note-status"><i></i> NO LIVE HARDWARE</span>
+    </div>
+
+    <section class="metrics overview-metrics" aria-label="System summary">
+      <article class="metric metric-usage">
+        <div class="metric-head"><span>Water usage today</span><span class="metric-icon cyan" aria-hidden="true">≈</span></div>
+        <div class="metric-value"><strong id="usage-value">--</strong><small>litres</small></div>
+        <div class="metric-foot"><span class="sim-tag">DEMO ESTIMATE</span><span>Illustrative total</span></div>
+        <svg class="metric-sparkline" viewBox="0 0 110 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27 C12 26 12 17 23 21 S36 29 48 16 S63 22 72 13 S84 21 93 9 S103 14 110 4"/></svg>
+      </article>
+      <article class="metric metric-alerts">
+        <div class="metric-head"><span>Saved demo alerts</span><span class="metric-icon amber" aria-hidden="true">◷</span></div>
+        <div class="metric-value"><strong id="alert-count">0</strong><small>events</small></div>
+        <div class="metric-foot"><span class="event-status"><i></i> BROWSER HISTORY</span><a href="alert-history.html">View log <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="metric metric-device">
+        <div class="metric-head"><span>Device connection</span><span class="metric-icon muted" aria-hidden="true">⌘</span></div>
+        <div class="metric-value"><strong class="connection-text">Offline</strong></div>
+        <div class="metric-foot"><span class="offline-tag"><i></i> NOT CONNECTED</span><span>ESP32</span></div>
+      </article>
+    </section>
+
+    <section class="content-grid overview-content">
+      <article class="panel usage-panel" id="usage">
+        <div class="panel-heading">
+          <div><p class="eyebrow">CONSUMPTION</p><h2>Water usage</h2><p class="panel-sub">Illustrative demo data · not measured by a device</p></div>
+          <div class="period-tabs" role="group" aria-label="Usage period">
+            <button class="period active" data-period="daily" type="button">Day</button>
+            <button class="period" data-period="weekly" type="button">Week</button>
+            <button class="period" data-period="monthly" type="button">Month</button>
+          </div>
+        </div>
+        <div class="chart-wrap"><div class="y-labels" aria-hidden="true"><span>160</span><span>120</span><span>80</span><span>40</span><span>0</span></div><div class="chart" id="chart" role="img" aria-label="Daily simulated water usage chart"></div></div>
+        <div class="chart-legend"><span><i></i> Simulated usage (L)</span><span id="chart-total">Today · demo estimate</span></div>
+      </article>
+
+      <aside class="panel intelligence-panel">
+        <div class="panel-heading insight-heading">
+          <div><p class="eyebrow">SMART INSIGHT</p><h2>System snapshot</h2></div>
+          <span class="insight-spark" aria-hidden="true">✳</span>
+        </div>
+        <div class="insight-result safe" id="insight-result">
+          <span class="insight-result-icon" id="insight-icon" aria-hidden="true">✓</span>
+          <div><b id="insight-heading">Baseline looks steady</b><p id="insight-body">The simulated sensor reading is below the demo threshold.</p></div>
+        </div>
+        <div class="insight-measure">
+          <span>DEMO SENSOR VALUE</span><b><span id="reading-inline">--</span><small> / 1023</small></b>
+          <div class="mini-meter"><i id="threshold-fill"></i><span class="threshold-marker" id="threshold-marker-copy"></span></div>
+          <div class="measure-foot"><span id="measure-condition">Dry baseline</span><span>Threshold <b id="threshold-label-copy">650</b></span></div>
+        </div>
+        <div class="recent-row">
+          <div class="recent-icon" id="recent-icon" aria-hidden="true">◷</div>
+          <div class="recent-copy"><b id="recent-title">No recent demo alerts</b><small id="recent-time">Run a test to create a local event</small></div>
+          <a href="alert-history.html" aria-label="Open alert history">→</a>
+        </div>
+        <div class="insight-foot"><span class="sim-tag">SIMULATED LOGIC</span><span>Saved on this browser only</span></div>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>© 2026 AquaAlert <i></i> Frontend demo</span><span>Simulation only · ESP32 not connected</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b3d0253c4bb29a',t:'MTc5NzQ4ODMzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b3d0253c4bb29a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
